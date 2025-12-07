@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finance Tracker</title>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="description" content="A next-generation AI-powered personal finance manager featuring smart categorization, budget tracking." />
+    <link rel="apple-touch-icon" href="https://placehold.co/192x192/3b82f6/ffffff?text=LF" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              primary: '#3b82f6', // Blue 500
+              secondary: '#10b981', // Emerald 500
+              danger: '#f43f5e', // Rose 500
+              // Light mode background
+              light: '#f8fafc', // Slate 50
+              // Dark mode 'Real Dark' palette (Zinc)
+              dark: {
+                DEFAULT: '#09090b', // Zinc 950
+                card: '#18181b',    // Zinc 900
+                border: '#27272a',  // Zinc 800
+                muted: '#a1a1aa',   // Zinc 400
+              }
+            }
+          }
+        }
+      }
+    </script>
+<link rel="stylesheet" href="src/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+              console.log('SW registered: ', registration);
+            })
+            .catch(registrationError => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
