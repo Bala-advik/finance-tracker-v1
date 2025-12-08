@@ -65,7 +65,7 @@ const TransactionList: React.FC<TransactionListProps> = ({
             <thead className="bg-slate-50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs uppercase font-medium">
               <tr>
                 <th className="px-6 py-4">Transaction</th>
-                <th className="px-6 py-4">Category</th>
+                {/* Category column removed */}
                 <th className="px-6 py-4">Date</th>
                 <th className="px-6 py-4 text-right">Amount</th>
                 <th className="px-6 py-4 text-center">Action</th>
@@ -88,39 +88,41 @@ const TransactionList: React.FC<TransactionListProps> = ({
                         <p className="font-medium text-slate-900 dark:text-slate-200">
                           {t.description}
                         </p>
+                        {/* Category displayed under description */}
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                          {t.category}
+                        </p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-6 py-4">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                      {t.category}
-                    </span>
-                  </td>
+                  {/* Category td removed */}
                   <td className="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm">
                     {new Date(t.date).toLocaleDateString()}
                   </td>
                   <td
-                    className={`px-6 py-4 text-right font-semibold ${
+                    className={`px-6 py-4 text-right text-sm font-semibold ${
                       t.type === "income"
                         ? "text-emerald-600 dark:text-emerald-400"
                         : "text-rose-600 dark:text-rose-400"
                     }`}
                   >
-                    {t.type === "income" ? "+" : "-"}₹{t.amount.toFixed(2)}
+                    ₹{t.amount.toFixed(2)}
                   </td>
                   <td className="px-6 py-4 text-center">
-                    <button
-                      onClick={() => onEdit(t)}
-                      className="p-2 text-slate-400 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-500/10 rounded-full transition-colors"
-                    >
-                      <Pencil className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => onDelete(t.id)}
-                      className="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-full transition-colors"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    <div className="flex items-center justify-center gap-1">
+                      <button
+                        onClick={() => onEdit(t)}
+                        className="p-2 text-slate-400 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-500/10 rounded-full transition-colors"
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => onDelete(t.id)}
+                        className="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-full transition-colors"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

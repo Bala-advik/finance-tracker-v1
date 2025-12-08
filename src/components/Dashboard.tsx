@@ -71,19 +71,41 @@ const renderActiveShape = (props: any) => {
     endAngle,
     fill,
     payload,
+    percent,
+    value,
   } = props;
 
   return (
     <g>
       <text
         x={cx}
-        y={cy}
+        y={cy - 10} // Adjusted position to make space for percentage
         dy={8}
         textAnchor="middle"
         fill={fill}
         className="text-lg font-bold"
       >
         {payload.name}
+      </text>
+      <text
+        x={cx}
+        y={cy + 10} // Position for percentage
+        dy={8}
+        textAnchor="middle"
+        fill="#94a3b8"
+        className="text-sm"
+      >
+        {`${(percent * 100).toFixed(0)}%`}
+      </text>
+      <text
+        x={cx}
+        y={cy + 30} // Position for amount
+        dy={8}
+        textAnchor="middle"
+        fill="#94a3b8"
+        className="text-sm"
+      >
+        {`₹${value.toFixed(0)}`}
       </text>
       <Sector
         cx={cx}
@@ -180,13 +202,13 @@ const Dashboard: React.FC<DashboardProps> = ({ transactions, summary }) => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Spending Trend */}
-        <div className="bg-white dark:bg-dark-card p-6 rounded-2xl border border-slate-200 dark:border-dark-border flex flex-col shadow-sm h-[400px]">
+        <div className="bg-white dark:bg-dark-card p-6 rounded-2xl border border-slate-200 dark:border-dark-border flex flex-col shadow-sm min-h-[500px] outline-none">
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">
             Financial Trends
           </h3>
           <div className="flex-1 w-full min-h-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={dailyData}>
+            <ResponsiveContainer width="100%" height="100%" className="outline-none">
+              <AreaChart data={dailyData} className="outline-none">
                 <defs>
                   <linearGradient id="colorIncome" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#10b981" stopOpacity={0.3} />
@@ -224,7 +246,22 @@ const Dashboard: React.FC<DashboardProps> = ({ transactions, summary }) => {
                     color: "#f8fafc",
                   }}
                   itemStyle={{ color: "#f8fafc" }}
-                  formatter={(value: number) => [`₹${value}`, ""]}
+                  // Custom content for the tooltip
+                  content={({ active, payload, label }) => {
+                    if (active && payload && payload.length) {
+                      return (
+                        <div className="bg-dark-card p-3 rounded-lg shadow-lg border border-slate-700 text-slate-100 text-sm">
+                          <p className="font-bold mb-1">{label}</p>
+                          {payload.map((entry, index) => (
+                            <p key={`item-${index}`} style={{ color: entry.color }}>
+                              {entry.name}: ₹{entry.value?.toFixed(2)}
+                            </p>
+                          ))}
+                        </div>
+                      );
+                    }
+                    return null;
+                  }}
                 />
                 <Area
                   type="monotone"
@@ -248,7 +285,7 @@ const Dashboard: React.FC<DashboardProps> = ({ transactions, summary }) => {
         </div>
 
         {/* Categories */}
-        <div className="bg-white dark:bg-dark-card p-6 rounded-2xl border border-slate-200 dark:border-dark-border flex flex-col shadow-sm min-h-[500px]">
+        <div className="bg-white dark:bg-dark-card p-6 rounded-2xl border border-slate-200 dark:border-dark-border flex flex-col shadow-sm min-h-[500px] outline-none">
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">
             Expense Breakdown
           </h3>
@@ -256,8 +293,8 @@ const Dashboard: React.FC<DashboardProps> = ({ transactions, summary }) => {
             {categoryData.length > 0 ? (
               <>
                 <div className="flex-1 h-[300px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
+                  <ResponsiveContainer width="100%" height="100%" className="outline-none">
+                    <PieChart className="outline-none">
                       <Pie
                         data={categoryData}
                         cx="50%"
@@ -290,7 +327,7 @@ const Dashboard: React.FC<DashboardProps> = ({ transactions, summary }) => {
                   {categoryData.map((entry, index) => (
                     <div
                       key={entry.name}
-                      className={`flex items-center gap-2 p-2 rounded-lg border border-slate-100 dark:border-slate-800 transition-colors cursor-pointer ${
+                      className={`flex items-center gap-2 p-2 rounded-lg border border-slate-100 dark:border-slate-800 transition-colors cursor-pointer outline-none ${
                         activeIndex === index
                           ? "bg-slate-50 dark:bg-slate-800 ring-1 ring-blue-500/20"
                           : "hover:bg-slate-50 dark:hover:bg-slate-800/50"

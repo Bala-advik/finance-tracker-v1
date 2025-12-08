@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { PieChart, ArrowRight } from "lucide-react";
+import { PieChart, ArrowRight, Moon, Sun } from "lucide-react";
 
 const LandingPage: React.FC = () => {
-  const { login, signup } = useAuth();
+  const { login, signup, theme, toggleTheme } = useAuth(); // Get theme and toggleTheme from useAuth
   const navigate = useNavigate();
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState("");
@@ -39,9 +39,9 @@ const LandingPage: React.FC = () => {
         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-cyan-500/20 dark:bg-cyan-500/10 blur-[120px] rounded-full"></div>
       </div>
 
-      <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
+      <div className="w-full max-w-6xl flex flex-col-reverse md:flex-row gap-12 items-center relative z-10">
         {/* Left Side: Project Info */}
-        <div className="space-y-8 p-6">
+        <div className="space-y-8 p-6 md:w-1/2">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
               <PieChart className="w-7 h-7 text-white" />
@@ -86,7 +86,20 @@ const LandingPage: React.FC = () => {
         </div>
 
         {/* Right Side: Auth Forms */}
-        <div className="bg-white/80 dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-700 p-8 rounded-3xl shadow-2xl">
+        <div className="w-full md:w-1/2 bg-white/80 dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-700 p-8 rounded-3xl shadow-2xl">
+          <div className="flex justify-end mb-4">
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? (
+                <Sun className="w-5 h-5" />
+              ) : (
+                <Moon className="w-5 h-5" />
+              )}
+            </button>
+          </div>
           <div className="mb-8 text-center">
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
               {isLogin ? "Welcome Back" : "Create Account"}

@@ -72,7 +72,7 @@ const BudgetView: React.FC<BudgetViewProps> = ({
             <Target className="w-5 h-5 text-blue-100 dark:text-blue-400" />
             Monthly Budget Overview
           </h2>
-          <p className="text-blue-100 dark:text-slate-400 text-sm mt-1">
+          <p className="text-blue-100 dark:text-slate-400 text-sm mt-1 hidden md:block">
             Track your spending limits per category
           </p>
         </div>
@@ -80,7 +80,7 @@ const BudgetView: React.FC<BudgetViewProps> = ({
           <p className="text-xs text-blue-100 dark:text-slate-400 uppercase tracking-wider">
             Total Spent / Budget
           </p>
-          <p className="text-2xl font-bold">
+          <p className="text-xl sm:text-2xl font-bold">
             <span
               className={
                 totalSpent > totalBudget && totalBudget > 0
@@ -129,7 +129,7 @@ const BudgetView: React.FC<BudgetViewProps> = ({
                         autoFocus
                         value={editAmount}
                         onChange={(e) => setEditAmount(e.target.value)}
-                        className="w-24 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded px-2 py-1 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                        className="max-w-[80px] bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded px-2 py-1 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
                       />
                       <button
                         onClick={() => handleSaveClick(category)}

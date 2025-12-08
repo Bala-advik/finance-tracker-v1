@@ -4,6 +4,7 @@ import AddTransactionModal from "./components/AddTransactionModal";
 import BudgetView from "./components/BudgetView";
 import Dashboard from "./components/Dashboard";
 import TransactionList from "./components/TransactionList";
+import LogoutConfirmModal from "./components/LogoutConfirmModal"; // Import the new component
 import type { Budgets, FinancialSummary, Transaction } from "./types";
 import {
   LayoutDashboard,
@@ -28,12 +29,12 @@ import {
 } from "./services/firestoreService";
 
 const App: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, theme, toggleTheme } = useAuth(); // Get theme and toggleTheme from useAuth
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<
     "dashboard" | "transactions" | "advisor" | "budget"
   >("dashboard");
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false); // New state for logout confirmation
 
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [budgets, setBudgets] = useState<Budgets>({});
@@ -55,17 +56,7 @@ const App: React.FC = () => {
     }
   }, [user]);
 
-  useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  };
+  // Removed theme useEffect and local theme state as it's now in AuthContext
 
   const summary: FinancialSummary = transactions.reduce(
     (acc, t) => {
@@ -115,14 +106,17 @@ const App: React.FC = () => {
     setTransactionToEdit(null);
   };
 
-  const handleLogout = async () => {
-    if (window.confirm("Are you sure you want to log out?")) {
-      try {
-        await logout();
-        navigate("/login");
-      } catch (error) {
-        console.error("Failed to log out", error);
-      }
+  const handleLogout = () => {
+    setShowLogoutConfirm(true); // Open the custom confirmation modal
+  };
+
+  const confirmLogout = async () => {
+    setShowLogoutConfirm(false); // Close the modal
+    try {
+      await logout();
+      navigate("/login");
+    } catch (error) {
+      console.error("Failed to log out", error);
     }
   };
 
@@ -359,6 +353,12 @@ const App: React.FC = () => {
         onClose={handleCloseModal}
         onSubmit={handleTransactionSubmit}
         transactionToEdit={transactionToEdit}
+      />
+
+      <LogoutConfirmModal
+        isOpen={showLogoutConfirm}
+        onClose={() => setShowLogoutConfirm(false)}
+        onConfirm={confirmLogout}
       />
     </div>
   );
