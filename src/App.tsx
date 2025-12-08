@@ -24,6 +24,7 @@ import {
   getBudgets,
   getTransactions,
   updateBudget,
+  updateTransaction,
 } from "./services/firestoreService";
 
 const App: React.FC = () => {
@@ -38,9 +39,8 @@ const App: React.FC = () => {
   const [budgets, setBudgets] = useState<Budgets>({});
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const [transactionToEdit, setTransactionToEdit] = useState<Transaction | null>(
-    null
-  );
+  const [transactionToEdit, setTransactionToEdit] =
+    useState<Transaction | null>(null);
 
   useEffect(() => {
     if (user) {
@@ -259,108 +259,109 @@ const App: React.FC = () => {
                   <Moon className="w-5 h-5" />
                 )}
               </button>
-                          <button
-                            onClick={() => {
-                              setTransactionToEdit(null);
-                              setIsModalOpen(true);
-                            }}
-                            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-medium shadow-lg shadow-blue-500/20 transition-all hover:scale-105 active:scale-95"
-                          >
-                            <Plus className="w-5 h-5" />
-                            <span className="hidden sm:inline">Add Transaction</span>
-                          </button>
-                        </div>
-                      </header>
-              
-                      <div className="min-h-[500px] max-w-7xl mx-auto">
-                        {activeTab === "dashboard" && (
-                          <Dashboard transactions={transactions} summary={summary} />
-                        )}
-                        {activeTab === "transactions" && (
-                          <TransactionList
-                            transactions={transactions}
-                            onDelete={handleDeleteTransaction}
-                            onEdit={handleOpenEditModal}
-                          />
-                        )}
-                        {activeTab === "budget" && (
-                          <BudgetView
-                            transactions={transactions}
-                            budgets={budgets}
-                            onUpdateBudget={handleUpdateBudget}
-                          />
-                        )}
-                        {activeTab === "advisor" && <AIAdvisor transactions={transactions} />}
-                      </div>
-                    </main>
-              
-                    {/* Mobile Navigation */}
-                    <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-dark-card/90 backdrop-blur-xl border-t border-slate-200 dark:border-dark-border p-2 z-30 flex justify-around">
-                      <button
-                        onClick={() => setActiveTab("dashboard")}
-                        className={`p-3 rounded-xl flex flex-col items-center gap-1 ${
-                          activeTab === "dashboard"
-                            ? "text-blue-600 dark:text-blue-400"
-                            : "text-slate-500 dark:text-slate-500"
-                        }`}
-                      >
-                        <LayoutDashboard className="w-6 h-6" />
-                        <span className="text-[10px]">Home</span>
-                      </button>
-                      <button
-                        onClick={() => setActiveTab("transactions")}
-                        className={`p-3 rounded-xl flex flex-col items-center gap-1 ${
-                          activeTab === "transactions"
-                            ? "text-blue-600 dark:text-blue-400"
-                            : "text-slate-500 dark:text-slate-500"
-                        }`}
-                      >
-                        <List className="w-6 h-6" />
-                        <span className="text-[10px]">History</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setTransactionToEdit(null);
-                          setIsModalOpen(true);
-                        }}
-                        className="p-3 bg-blue-600 rounded-full -mt-8 shadow-lg shadow-blue-600/40 text-white border-4 border-slate-50 dark:border-dark"
-                      >
-                        <Plus className="w-6 h-6" />
-                      </button>
-                      <button
-                        onClick={() => setActiveTab("budget")}
-                        className={`p-3 rounded-xl flex flex-col items-center gap-1 ${
-                          activeTab === "budget"
-                            ? "text-blue-600 dark:text-blue-400"
-                            : "text-slate-500 dark:text-slate-500"
-                        }`}
-                      >
-                        <Wallet className="w-6 h-6" />
-                        <span className="text-[10px]">Budget</span>
-                      </button>
-                      <button
-                        onClick={() => setActiveTab("advisor")}
-                        className={`p-3 rounded-xl flex flex-col items-center gap-1 ${
-                          activeTab === "advisor"
-                            ? "text-blue-600 dark:text-blue-400"
-                            : "text-slate-500 dark:text-slate-500"
-                        }`}
-                      >
-                        <MessageSquare className="w-6 h-6" />
-                        <span className="text-[10px]">AI</span>
-                      </button>
-                    </div>
-                  </div>
-              
-                  <AddTransactionModal
-                    isOpen={isModalOpen}
-                    onClose={handleCloseModal}
-                    onSubmit={handleTransactionSubmit}
-                    transactionToEdit={transactionToEdit}
-                  />
-                </div>
-              );
-              
+              <button
+                onClick={() => {
+                  setTransactionToEdit(null);
+                  setIsModalOpen(true);
+                }}
+                className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-medium shadow-lg shadow-blue-500/20 transition-all hover:scale-105 active:scale-95"
+              >
+                <Plus className="w-5 h-5" />
+                <span className="hidden sm:inline">Add Transaction</span>
+              </button>
+            </div>
+          </header>
+
+          <div className="min-h-[500px] max-w-7xl mx-auto">
+            {activeTab === "dashboard" && (
+              <Dashboard transactions={transactions} summary={summary} />
+            )}
+            {activeTab === "transactions" && (
+              <TransactionList
+                transactions={transactions}
+                onDelete={handleDeleteTransaction}
+                onEdit={handleOpenEditModal}
+              />
+            )}
+            {activeTab === "budget" && (
+              <BudgetView
+                transactions={transactions}
+                budgets={budgets}
+                onUpdateBudget={handleUpdateBudget}
+              />
+            )}
+            {activeTab === "advisor" && (
+              <AIAdvisor transactions={transactions} />
+            )}
+          </div>
+        </main>
+
+        {/* Mobile Navigation */}
+        <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-dark-card/90 backdrop-blur-xl border-t border-slate-200 dark:border-dark-border p-2 z-30 flex justify-around">
+          <button
+            onClick={() => setActiveTab("dashboard")}
+            className={`p-3 rounded-xl flex flex-col items-center gap-1 ${
+              activeTab === "dashboard"
+                ? "text-blue-600 dark:text-blue-400"
+                : "text-slate-500 dark:text-slate-500"
+            }`}
+          >
+            <LayoutDashboard className="w-6 h-6" />
+            <span className="text-[10px]">Home</span>
+          </button>
+          <button
+            onClick={() => setActiveTab("transactions")}
+            className={`p-3 rounded-xl flex flex-col items-center gap-1 ${
+              activeTab === "transactions"
+                ? "text-blue-600 dark:text-blue-400"
+                : "text-slate-500 dark:text-slate-500"
+            }`}
+          >
+            <List className="w-6 h-6" />
+            <span className="text-[10px]">History</span>
+          </button>
+          <button
+            onClick={() => {
+              setTransactionToEdit(null);
+              setIsModalOpen(true);
+            }}
+            className="p-3 bg-blue-600 rounded-full -mt-8 shadow-lg shadow-blue-600/40 text-white border-4 border-slate-50 dark:border-dark"
+          >
+            <Plus className="w-6 h-6" />
+          </button>
+          <button
+            onClick={() => setActiveTab("budget")}
+            className={`p-3 rounded-xl flex flex-col items-center gap-1 ${
+              activeTab === "budget"
+                ? "text-blue-600 dark:text-blue-400"
+                : "text-slate-500 dark:text-slate-500"
+            }`}
+          >
+            <Wallet className="w-6 h-6" />
+            <span className="text-[10px]">Budget</span>
+          </button>
+          <button
+            onClick={() => setActiveTab("advisor")}
+            className={`p-3 rounded-xl flex flex-col items-center gap-1 ${
+              activeTab === "advisor"
+                ? "text-blue-600 dark:text-blue-400"
+                : "text-slate-500 dark:text-slate-500"
+            }`}
+          >
+            <MessageSquare className="w-6 h-6" />
+            <span className="text-[10px]">AI</span>
+          </button>
+        </div>
+      </div>
+
+      <AddTransactionModal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        onSubmit={handleTransactionSubmit}
+        transactionToEdit={transactionToEdit}
+      />
+    </div>
+  );
 };
 
 export default App;
